@@ -1,0 +1,36 @@
+version: "3.9"
+
+networks:
+  agent-net:
+    driver: bridge
+
+services:
+  bot:
+    build:
+      context: ./bot
+      dockerfile: Dockerfile
+    image: discord-coding-agent-bot:latest
+    container_name: discord-coding-agent-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - GH_TOKEN=${GITHUB_TOKEN}
+    volumes:
+      - ./codebases:/codebases
+      - ./logs:/logs
+      - ./bot/config/repos.yml:/app/config/repos.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${HOME}/.openhands:/.openhands
+    networks:
+      - agent-net
+
+  # agent-runner is NOT started by `docker-compose up`.
+  # It is built here so `docker-compose build` creates the image.
+  # The bot spawns ephemeral containers from this image per task.
+  agent-runner:
+    build:
+      context: ./agent-runner
+      dockerfile: Dockerfile
+    image: discord-coding-agent-runner:latest
+    profiles:
+      - build-only

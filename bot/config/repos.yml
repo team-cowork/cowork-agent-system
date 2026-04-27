@@ -1,0 +1,43 @@
+repos:
+  - id: cowork-server
+    url: https://github.com/team-cowork/cowork-server
+    default_branch: main
+    description: "Cowork 서버 백엔드"
+    allowed_channels:
+      - "1493110988147392583"
+      - "1497882746364891247"
+    allowed_users: []
+
+  - id: cowork-web-client
+    url: https://github.com/team-cowork/cowork-web-client
+    default_branch: main
+    description: "Cowork 웹 클라이언트"
+    allowed_channels:
+      - "1493110988147392583"
+      - "1497882746364891247"
+    allowed_users: []
+
+  - id: cowork-app-client
+    url: https://github.com/team-cowork/cowork-app-client
+    default_branch: main
+    description: "Cowork 앱 클라이언트"
+    allowed_channels:
+      - "1493110988147392583"
+      - "1497882746364891247"
+    allowed_users: []
+
+  - id: cowork-github-app
+    url: https://github.com/team-cowork/cowork-github-app
+    default_branch: main
+    description: "Cowork GitHub App"
+    allowed_channels:
+      - "1493110988147392583"
+      - "1497882746364891247"
+    allowed_users: []
+
+# 이 채널에서 위 4개 외에 임의 GitHub URL도 허용
+dynamic_url_channels:
+  - "1493110988147392583"
+  - "1497882746364891247"
+
+dynamic_url_users: []
